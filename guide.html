@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hướng dẫn sử dụng — DT Studio</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- TOP NAVIGATION BAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="8" y1="13" x2="16" y2="13"/>
+            <line x1="8" y1="17" x2="13" y2="17"/>
+          </svg>
+        </span>
+        <span class="brand-name">DT STUDIO</span>
+      </a>
+
+      <nav class="top-nav" aria-label="Điều hướng chính">
+        <a class="nav-pill nav-link" href="/">Công cụ xử lý</a>
+        <a class="nav-pill nav-link active" href="/guide.html">Hướng dẫn</a>
+      </nav>
+    </div>
+
+    <div class="topbar-right">
+      <button class="icon-btn" id="btnThemeToggle" type="button" title="Chuyển giao diện Sáng / Tối" aria-label="Chuyển giao diện Sáng / Tối">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+
+      <a class="btn btn-primary btn-sm nav-cta" href="/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"/>
+          <polyline points="12 19 5 12 12 5"/>
+        </svg>
+        <span>Quay lại công cụ</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- WORKSPACE SHELL -->
+  <div class="app-shell">
+    <!-- LEFT SIDEBAR (Docs Table of Contents) -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <span class="sidebar-heading-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+          Mục lục hướng dẫn
+        </span>
+      </div>
+
+      <div class="sidebar-scroll">
+        <div class="sidebar-group">
+          <div class="sidebar-label">Bắt đầu nhanh</div>
+          <a class="sidebar-item toc-link active" href="#doc-overview">
+            <span>Tổng quan công cụ</span>
+            <span class="sidebar-count">01</span>
+          </a>
+          <a class="sidebar-item toc-link" href="#doc-prepare">
+            <span>Chuẩn bị dữ liệu</span>
+            <span class="sidebar-count">02</span>
+          </a>
+        </div>
+
+        <div class="sidebar-group">
+          <div class="sidebar-label">Quy trình thao tác</div>
+          <a class="sidebar-item toc-link" href="#doc-step1">
+            <span>Bước 1 · Nạp dữ liệu</span>
+            <span class="sidebar-count">1</span>
+          </a>
+          <a class="sidebar-item toc-link" href="#doc-step2">
+            <span>Bước 2 · Tùy chỉnh cột lọc</span>
+            <span class="sidebar-count">2</span>
+          </a>
+          <a class="sidebar-item toc-link" href="#doc-step3">
+            <span>Bước 3 · Quy tắc gộp &amp; lặp</span>
+            <span class="sidebar-count">3</span>
+          </a>
+          <a class="sidebar-item toc-link" href="#doc-step4">
+            <span>Bước 4 · Xuất DT/ &amp; DT.txt</span>
+            <span class="sidebar-count">4</span>
+          </a>
+        </div>
+
+        <div class="sidebar-group">
+          <div class="sidebar-label">Vận hành &amp; Hỗ trợ</div>
+          <a class="sidebar-item toc-link" href="#doc-lan">
+            <span>Khởi chạy &amp; Mạng LAN</span>
+            <span class="sidebar-count">LAN</span>
+          </a>
+          <a class="sidebar-item toc-link" href="#doc-faq">
+            <span>Lỗi thường gặp (FAQ)</span>
+            <span class="sidebar-count">5</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN DOCUMENTATION CONTENT -->
+    <div class="workspace">
+      <main class="main-inner guide-main">
+        <!-- HERO HEADER -->
+        <section class="page-header" id="doc-overview">
+          <div class="page-header-top">
+            <div class="breadcrumb">
+              <a href="/" class="crumb-link">DT Studio</a>
+              <span class="crumb-sep">›</span>
+              <span class="crumb-current">Hướng dẫn sử dụng</span>
+            </div>
+            <div class="header-badges">
+              <span class="meta-chip">Phiên bản nội bộ</span>
+              <span class="meta-chip highlight">Tự động nhận cột theo file</span>
+            </div>
+          </div>
+
+          <h1 class="page-title">Hướng dẫn sử dụng Công cụ lọc CO, tách PDF &amp; tạo DT.txt</h1>
+          <p class="page-desc">
+            Tài liệu hướng dẫn từng bước cách nạp bảng Excel/CSV, lọc trùng các mã CO có cùng nội dung tem in, tách từng trang PDF vào thư mục <code>DT/</code> và xuất file <code>DT.txt</code> tự động theo ngưỡng số lượng.
+          </p>
+        </section>
+
+        <!-- OVERVIEW WORKFLOW FLOW -->
+        <section class="frame">
+          <div class="frame-header">
+            <div class="frame-title-group">
+              <h2>Luồng xử lý tự động của hệ thống</h2>
+              <span class="frame-subtitle">Toàn bộ thao tác chỉ mất vài giây sau khi chọn file</span>
+            </div>
+          </div>
+          <div class="frame-body">
+            <div class="flow-grid">
+              <div class="flow-card">
+                <div class="flow-num">01</div>
+                <h3>Đọc bảng &amp; PDF</h3>
+                <p>Hỗ trợ <code>.csv</code> (UTF-16/UTF-8/GB18030), <code>.xlsx</code>, <code>.xls</code> cùng toàn bộ thư mục file <code>.pdf</code>.</p>
+              </div>
+              <div class="flow-card">
+                <div class="flow-num">02</div>
+                <h3>Lọc trùng toàn diện</h3>
+                <p>Tự động gộp theo tất cả cột nội dung in trên tem (trừ <code>CO</code>, <code>参考数</code>, <code>PC</code>, <code>工单号</code>).</p>
+              </div>
+              <div class="flow-card">
+                <div class="flow-num">03</div>
+                <h3>Tính số bản lặp</h3>
+                <p>Cộng dồn tổng <code>参考数</code> từng nhóm, chọn CO nhỏ nhất và nhân bản theo ngưỡng mặc định <strong>8.000</strong>.</p>
+              </div>
+              <div class="flow-card">
+                <div class="flow-num">04</div>
+                <h3>Tách PDF &amp; Xuất</h3>
+                <p>Tách mỗi trang thành <code>CO-01.pdf</code>, <code>CO-02.pdf</code> trong <code>DT/</code> và tạo <code>DT.txt</code> hoặc gói <code>.zip</code>.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PREPARE INPUT -->
+        <section class="frame" id="doc-prepare">
+          <div class="frame-header">
+            <div class="frame-title-group">
+              <h2>Chuẩn bị dữ liệu đầu vào</h2>
+              <span class="frame-subtitle">Cần sẵn 1 file bảng dữ liệu và 1 thư mục chứa các file PDF gốc</span>
+            </div>
+          </div>
+          <div class="frame-body">
+            <div class="guide-two-col">
+              <div class="guide-box">
+                <div class="export-box-head">
+                  <div class="ft-icon-sm" aria-hidden="true">
+                    <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
+                      <path d="M14 6h14l10 10v24a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3Z" class="ft-page"/>
+                      <path d="M28 6v8a2 2 0 0 0 2 2h8" class="ft-fold"/>
+                      <rect x="4" y="23" width="28" height="13" rx="3.5" fill="#16a34a"/>
+                      <text x="18" y="32.2" text-anchor="middle" fill="#ffffff" font-family="Inter, Segoe UI, sans-serif" font-size="8.2" font-weight="800">XLSX</text>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3>1. File bảng Excel / CSV</h3>
+                    <p>Định dạng <code>.csv</code>, <code>.xlsx</code>, <code>.xls</code>, <code>.tsv</code>. Dòng đầu tiên phải là dòng tiêu đề cột.</p>
+                  </div>
+                </div>
+                <ul class="guide-list">
+                  <li>Bắt buộc có cột tên CO (vd: <code>底图名称</code>) và cột số lượng (vd: <code>参考数</code>).</li>
+                  <li>Các cột còn lại như <code>Style</code>, <code>ContentCode</code>, <code>Size</code>, <code>Season</code>, <code>CareCode</code>... web sẽ tự động đọc theo đúng file bạn tải lên.</li>
+                </ul>
+              </div>
+
+              <div class="guide-box">
+                <div class="export-box-head">
+                  <div class="ft-icon-sm" aria-hidden="true">
+                    <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
+                      <path d="M14 6h14l10 10v24a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3Z" class="ft-page"/>
+                      <path d="M28 6v8a2 2 0 0 0 2 2h8" class="ft-fold"/>
+                      <rect x="5" y="23" width="25" height="13" rx="3.5" fill="#ea580c"/>
+                      <text x="17.5" y="32.2" text-anchor="middle" fill="#ffffff" font-family="Inter, Segoe UI, sans-serif" font-size="8.5" font-weight="800">PDF</text>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3>2. Thư mục chứa file PDF</h3>
+                    <p>Thư mục (vd: <code>CO26121201576-BDT</code>) chứa các file PDF tương ứng với từng mã CO.</p>
+                  </div>
+                </div>
+                <ul class="guide-list">
+                  <li>Tên file PDF phải khớp với giá trị ở cột <code>底图名称</code> (không phân biệt chữ hoa/thường, có hay không có đuôi <code>.pdf</code> đều nhận).</li>
+                  <li>Ví dụ cột CO ghi <code>CO26101200320-O-S</code> → cần có file <code>CO26101200320-O-S.pdf</code>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 1 -->
+        <section class="frame" id="doc-step1">
+          <div class="frame-header">
+            <div class="frame-title-group">
+              <h2>Bước 1 · Nạp dữ liệu vào công cụ</h2>
+              <span class="frame-subtitle">Chọn trực tiếp file Excel/CSV và thư mục PDF ngay trên trình duyệt</span>
+            </div>
+          </div>
+          <div class="frame-body guide-stack">
+            <div class="guide-box">
+              <h3>Các thao tác tải dữ liệu lên</h3>
+              <ol class="guide-ol">
+                <li>Kéo thả hoặc bấm vào ô <strong>Chọn file Excel / CSV</strong> để nạp bảng dữ liệu đơn hàng.</li>
+                <li>Bấm vào ô <strong>Chọn thư mục chứa PDF</strong> rồi chọn nguyên thư mục chứa các file PDF gốc (trình duyệt sẽ hỏi xác nhận tải lên các file trong thư mục → bấm <em>Upload / Tải lên</em>).</li>
+                <li>Kiểm tra ô <strong>Ngưỡng lặp bản</strong> (mặc định <code>8000</code>), sau đó bấm <strong>Phân tích &amp; Lọc dữ liệu</strong>.</li>
+              </ol>
+              <div class="guide-callout">
+                Dùng được trên <strong>mọi máy tính trong mạng LAN</strong>, không cần copy file sang máy chạy server.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 2 -->
+        <section class="frame" id="doc-step2">
+          <div class="frame-header">
+            <div class="frame-title-group">
+              <h2>Bước 2 · Kiểm tra &amp; tùy chỉnh cột lọc trùng</h2>
+              <span class="frame-subtitle">Danh sách cột thay đổi tự động theo đúng file Excel/CSV bạn nạp vào</span>
+            </div>
+          </div>
+          <div class="frame-body guide-stack">
+            <p class="guide-p">
+              Ngay khi phân tích xong, mục <strong>2. Cấu hình cột lọc &amp; ngưỡng</strong> sẽ hiển thị toàn bộ các cột đọc được từ file dưới dạng thẻ bật/tắt:
+            </p>
+            <ul class="guide-list">
+              <li><strong>Mặc định thông minh:</strong> Web tự động tích chọn <strong>tất cả các cột nội dung tem</strong> (bao gồm <code>Style</code>, <code>ContentCode</code>, <code>Size</code>, <code>PortugalSize</code>, <code>CareCode</code>, <code>Season</code>, <code>Date</code>, <code>VendorCode</code>, <code>CountryofOrigin</code>...).</li>
+              <li><strong>4 cột tự động loại trừ:</strong> <code>底图名称</code> (cột CO), <code>参考数</code> (cột số lượng — bị khóa mờ vì dùng để định danh &amp; cộng tổng), cùng <code>工单号</code> (mã đơn) và <code>PC</code> (mã màu/lô không in lên tem).</li>
+              <li><strong>3 nút chọn nhanh:</strong>
+                <span class="guide-inline-chips">
+                  <code>Tất cả cột tem</code>
+                  <code>Chỉ Style + Content + Size</code>
+                  <code>Bỏ chọn hết</code>
+                </span>
+              </li>
+              <li><strong>Tùy chỉnh bất kỳ lúc nào:</strong> Bấm vào từng thẻ cột để bật/tắt hoặc sửa giá trị ô <strong>Ngưỡng / 1 bản</strong>, sau đó nhấn nút trắng <strong>Áp dụng &amp; Tính lại</strong> để cập nhật ngay bảng kết quả và <code>DT.txt</code>.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- STEP 3 -->
+        <section class="frame" id="doc-step3">
+          <div class="frame-header">
+            <div class="frame-title-group">
+              <h2>Bước 3 · Quy tắc gộp nhóm, chọn CO &amp; tính số bản lặp</h2>
+              <span class="frame-subtitle">Hiểu rõ cách hệ thống tính toán để kiểm tra kết quả nhanh chóng</span>
+            </div>
+          </div>
+          <div class="frame-body guide-stack">
+            <div class="rule-grid">
+              <div class="rule-item">
+                <h4>1. Chọn CO đại diện &amp; Thứ tự sắp xếp</h4>
+                <p>Các dòng có cùng giá trị ở mọi cột đang tích sẽ gộp chung 1 nhóm. Hệ thống tự sắp xếp theo thứ tự tự nhiên của mã CO và chọn <strong>CO nhỏ nhất</strong> trong nhóm làm đại diện lấy file PDF (ví dụ chọn <code>CO26101200320-O-S</code> trước <code>CO26101200528-O-S</code>).</p>
+              </div>
+              <div class="rule-item">
+                <h4>2. Công thức nhân bản vào <code>DT.txt</code></h4>
+                <p>Số bản lặp = <code>Làm tròn lên (Tổng 参考数 ÷ Ngưỡng)</code>. Với ngưỡng mặc định <strong>8.000</strong>:</p>
+                <div class="mini-table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Tổng 参考数 của nhóm</th>
+                        <th class="center">Số bản lặp</th>
+                        <th>Dòng sinh ra (PDF 2 trang)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>1 – 8.000</td>
+                        <td class="center"><span class="pill pill-normal">1 bản</span></td>
+                        <td>2 dòng (<code>-01</code>, <code>-02</code>)</td>
+                      </tr>
+                      <tr>
+                        <td>8.001 – 16.000</td>
+                        <td class="center"><span class="pill pill-warn">×2 bản</span></td>
+                        <td>4 dòng (lặp 2 lần)</td>
+                      </tr>
+                      <tr>
+                        <td>16.001 – 24.000</td>
+                        <td class="center"><span class="pill pill-warn">×3 bản</span></td>
+                        <td>6 dòng (lặp 3 lần)</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="rule-item">
+                <h4>3. Kiểm tra chi tiết từng nhóm</h4>
+                <p>Nhấp trực tiếp vào <strong>tên mã CO</strong> trong bảng để mở cửa sổ xem danh sách tất cả các dòng Excel gốc đã được gộp vào nhóm đó cùng toàn bộ giá trị các cột lọc.</p>
+              </div>
+              <div class="rule-item">
+                <h4>4. Bộ lọc nhanh &amp; Nhãn khác biệt</h4>
+                <p>Dùng thanh tìm kiếm ở trên cùng hoặc bộ lọc nhanh bên trái (<code>Tất cả nhóm</code>, <code>Nhóm lặp</code>, <code>Thiếu file PDF</code>). Nếu 2 nhóm trùng <code>Style + ContentCode + Size</code> nhưng khác cột khác (vd <code>Season: 127</code> vs <code>Season: 227</code>), bảng sẽ tự gắn nhãn nhỏ ngay dưới mã CO.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 4 -->
+        <section class="frame" id="doc-step4">
+          <div class="frame-header">
+            <div class="frame-title-group">
+              <h2>Bước 4 · Xuất thư mục DT/ &amp; file DT.txt</h2>
+              <span class="frame-subtitle">Cấu trúc đầu ra sẵn sàng đưa trực tiếp vào quy trình in</span>
+            </div>
+          </div>
+          <div class="frame-body guide-stack">
+            <div class="guide-two-col">
+              <div class="guide-box">
+                <h3>Cách 1: Tải file nén (.ZIP) về máy</h3>
+                <ul class="guide-list">
+                  <li>Bấm nút <strong>⬇ Tải &lt;CO đầu tiên&gt;.zip</strong> (tên file ZIP tự đặt theo mã CO đầu tiên tìm thấy, ví dụ <code>CO26121201576-1.zip</code>).</li>
+                  <li>Giải nén ra sẽ có sẵn thư mục <code>DT/</code> chứa toàn bộ trang PDF đã tách (<code>-01.pdf</code>, <code>-02.pdf</code>...) và file <code>DT.txt</code>.</li>
+                  <li>Cũng có thể tải riêng <code>DT.txt</code> hoặc bấm <strong>Copy DT.txt</strong> ở khung xem trước.</li>
+                </ul>
+              </div>
+              <div class="guide-box">
+                <h3>Cách 2: Xuất thẳng ra thư mục trên máy chủ</h3>
+                <ul class="guide-list">
+                  <li>Nhập đường dẫn thư mục đích (vd: <code>D:\QUANG\Script\Columbia\OUTPUT_DT</code>) rồi bấm <strong>Lưu trực tiếp</strong>.</li>
+                  <li>Tích chọn <em>Xóa file cũ trong thư mục DT\ trước khi xuất mới</em> để tránh lẫn file PDF từ đơn hàng trước.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- LAN & STARTUP -->
+        <section class="frame" id="doc-lan">
+          <div class="frame-header">
+            <div class="frame-title-group">
+              <h2>Khởi chạy &amp; Chia sẻ trong mạng LAN</h2>
+              <span class="frame-subtitle">Cách bật công cụ hàng ngày trên máy Windows</span>
+            </div>
+          </div>
+          <div class="frame-body guide-stack">
+            <ol class="guide-ol">
+              <li>Mở thư mục <code>web-tool</code> và nhấp đúp vào file <code>start_web.bat</code>.</li>
+              <li>Trình duyệt sẽ tự mở địa chỉ <code>http://127.0.0.1:8765</code>. <strong>Giữ cửa sổ dòng lệnh (CMD) mở</strong> trong suốt quá trình sử dụng.</li>
+              <li>Các máy khác trong cùng mạng nội bộ có thể truy cập trực tiếp bằng địa chỉ <code>http://&lt;IP-LAN&gt;:8765</code> hiển thị trên cửa sổ CMD.</li>
+              <li>Khi muốn làm đơn mới hoàn toàn, bấm nút <strong>↻ Tải lại</strong> ở góc trên bên phải.</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="frame" id="doc-faq">
+          <div class="frame-header">
+            <div class="frame-title-group">
+              <h2>Xử lý các lỗi thường gặp (FAQ)</h2>
+              <span class="frame-subtitle">Cách khắc phục nhanh khi gặp cảnh báo</span>
+            </div>
+          </div>
+          <div class="frame-body">
+            <div class="faq-list">
+              <div class="faq-item">
+                <h4>1. Bảng báo màu đỏ "Thiếu PDF" ở một số nhóm</h4>
+                <p>Kiểm tra xem bạn đã chọn đúng thư mục PDF của đơn hàng đó chưa, và tên file PDF có khớp đúng với giá trị ở cột <code>底图名称</code> hay không. Các nhóm thiếu PDF sẽ bị bỏ qua khi tách và được liệt kê rõ sau khi xuất.</p>
+              </div>
+              <div class="faq-item">
+                <h4>2. Số lượng nhóm bị tách quá nhiều (không gộp lại được)</h4>
+                <p>Mở mục <strong>2. Cấu hình cột lọc &amp; ngưỡng</strong>, kiểm tra xem file có cột nào chứa mã riêng từng dòng (tương tự cột <code>PC</code>, số thứ tự, mã thùng...) đang được tích hay không → bấm bỏ tích cột đó rồi nhấn <strong>Áp dụng &amp; Tính lại</strong>.</p>
+              </div>
+              <div class="faq-item">
+                <h4>3. Bị gộp thiếu hoặc dư nhóm so với yêu cầu</h4>
+                <p>Nếu đơn hàng chỉ cần lọc nhanh theo <code>Style + ContentCode + Size</code> (bỏ qua <code>Season</code> hoặc các cột khác), hãy bấm nút chọn nhanh <strong>Chỉ Style + Content + Size</strong> rồi nhấn <strong>Áp dụng &amp; Tính lại</strong>.</p>
+              </div>
+              <div class="faq-item">
+                <h4>4. Không đọc được file Excel đuôi <code>.xls</code> cũ</h4>
+                <p>Mở file bằng Excel, chọn <em>Save As</em> và lưu sang định dạng <code>.xlsx</code> hoặc <code>.csv (UTF-8)</code> rồi tải lên lại.</p>
+              </div>
+              <div class="faq-item">
+                <h4>5. Báo "Phiên làm việc đã hết hạn"</h4>
+                <p>Server chỉ lưu tạm 10 phiên gần nhất trong RAM để tránh tốn bộ nhớ. Bạn chỉ cần bấm nút <strong>↻ Tải lại</strong> trên góc trên bên phải và chọn lại file.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const saved = localStorage.getItem("dt-studio-theme");
+      document.documentElement.setAttribute("data-theme", saved === "light" ? "light" : "dark");
+
+      document.getElementById("btnThemeToggle").addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme") || "dark";
+        const next = cur === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("dt-studio-theme", next);
+      });
+
+      const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+      tocLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          tocLinks.forEach((el) => el.classList.remove("active"));
+          link.classList.add("active");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
